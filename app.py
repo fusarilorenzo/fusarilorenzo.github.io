@@ -1075,8 +1075,8 @@ PUBLICATIONS = [
         "tipo": {"it": "Articolo", "en": "Article", "es": "Artículo", "de": "Artikel", "fr": "Article"},
         "autori": "Lorenzo Fusari",
         "sede": "Zenodo",
-        "doi": "10.5281/zenodo.23195265",
-        "link": "https://zenodo.org/records/23195265",
+        "doi": "10.5281/zenodo.24800320",
+        "link": "https://zenodo.org/records/24800320",
         "pdf": "sub-quadratic1.pdf",
         "descrizione": {
             "en": "Theoretical Foundations, hardware Kernels, Empirical Apple Silicon Benchmarks, and Extreme Scaling Horizons to Library-Scale (~800B Tokens)"
