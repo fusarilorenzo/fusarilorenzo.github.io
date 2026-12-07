@@ -1082,6 +1082,22 @@ PUBLICATIONS = [
             "en": "Theoretical Foundations, hardware Kernels, Empirical Apple Silicon Benchmarks, and Extreme Scaling Horizons to Library-Scale (~800B Tokens)"
         },
         "tag": ["Python", "AI", "SSMs"],
+        "in_evidenza": False,
+    },
+    {
+        "id": "sub-quadratic2",
+        "titolo": "Multi-Phase Training Dynamics of the Linear Selective State Space Model (LS-SSM)",
+        "anno": "2026",
+        "tipo": {"it": "Articolo", "en": "Article", "es": "Artículo", "de": "Artikel", "fr": "Article"},
+        "autori": "Lorenzo Fusari",
+        "sede": "Zenodo",
+        "doi": "10.5281/zenodo.24957639",
+        "link": "https://zenodo.org/records/24957639",
+        "pdf": "sub-quadratic2.pdf",
+        "descrizione": {
+            "en": "An Exhaustive Empirical Monograph: Longitudinal Analysis of Pre-Training, Checkpoint Resumption, Fine-Tuning, Convergence, and Hardware Invariance"
+        },
+        "tag": ["Python", "AI", "LS-SSM", "SSMs"],
         "in_evidenza": True,
     },
 ]
