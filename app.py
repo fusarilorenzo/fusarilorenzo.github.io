@@ -1252,6 +1252,7 @@ def get_publications(lang):
         item.setdefault("tag", [])
         result.append(item)
     result.sort(key=lambda p: str(p.get("anno", "")), reverse=True)
+    result = result[::-1]
     return result
 
 
