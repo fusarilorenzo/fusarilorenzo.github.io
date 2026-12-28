@@ -531,32 +531,39 @@ CV = {
     ],
     "competizioni": [
         {
-            "it": "Partecipante Olimpiadi di Informatica (Selezione territoriale) 2026 con punteggio 100",
+            "it": "Partecipante Olimpiadi di Informatica (Selezione scolastica) 2026/2027 con punteggio 95",
+            "en": "Olympiad in Informatics (School Selection) 2027 - Score: 95",
+            "es": "Olimpiadas de Informática (Selección Escolar) 2027 - Puntuación: 95",
+            "de": "Informatik-Olympiade (Schulauswahl) 2027 - Punktzahl: 95",
+            "fr": "Olympiades d'Informatique (Sélection Scolaire) 2027 - Score: 95"
+        },
+        {
+            "it": "Partecipante Olimpiadi di Informatica (Selezione territoriale) 2025/2026 con punteggio 100",
             "en": "Olympiad in Informatics (Regional Selection) 2026 - Score: 100",
             "es": "Olimpiadas de Informática (Selección Territorial) 2026 - Puntuación: 100",
             "de": "Informatik-Olympiade (Regionalklassifizierung) 2026 - Punktzahl: 100",
-            "fr": "Olympiades d'Informatique (Sélection Régionale) 2026 - Score : 100"
+            "fr": "Olympiades d'Informatique (Sélection Régionale) 2026 - Score: 100"
         },
         {
-            "it": "Partecipante Olimpiadi di informatica (Selezione scolastica) 2026 con punteggio 55",
+            "it": "Partecipante Olimpiadi di informatica (Selezione scolastica) 2025/2026 con punteggio 55",
             "en": "Olympiad in Informatics (School Selection) 2026 - Score: 55",
             "es": "Olimpiadas de Informática (Selección Escolar) 2026 - Puntuación: 55",
             "de": "Informatik-Olympiade (Schulauswahl) 2026 - Punktzahl: 55",
-            "fr": "Olympiades d'Informatique (Sélection Scolaire) 2026 - Score : 55"
+            "fr": "Olympiades d'Informatique (Sélection Scolaire) 2026 - Score: 55"
         },
         {
             "it": "Partecipante Giochi di Archimede ex Olimpiadi di Matematica (Selezione scolastica) 2026 con punteggio 43",
             "en": "Archimedes Contest / Math Olympiad (School Selection) 2026 - Score: 43",
             "es": "Juegos de Arquímedes / Olimpiadas de Matemáticas (Selección Escolar) 2026 - Puntuación: 43",
             "de": "Archimedes-Mathematik-Wettbewerb (Schulauswahl) 2026 - Punktzahl: 43",
-            "fr": "Concours d'Archimède / Olympiades de Mathématiques (Sélection Scolaire) 2026 - Score : 43"
+            "fr": "Concours d'Archimède / Olympiades de Mathématiques (Sélection Scolaire) 2026 - Score: 43"
         },
         {
             "it": "Partecipante Giochi di Archimede ex Olimpiadi di Matematica (Selezione scolastica) 2025 con punteggio 20",
             "en": "Archimedes Contest / Math Olympiad (School Selection) 2025 - Score: 20",
             "es": "Juegos de Arquímedes / Olimpiadas de Matemáticas (Selección Escolar) 2025 - Puntuación: 20",
             "de": "Archimedes-Mathematik-Wettbewerb (Schulauswahl) 2025 - Punktzahl: 20",
-            "fr": "Concours d'Archimède / Olympiades de Mathématiques (Sélection Scolaire) 2025 - Score : 20"
+            "fr": "Concours d'Archimède / Olympiades de Mathématiques (Sélection Scolaire) 2025 - Score: 20"
         }
     ],
     "certificazioni": [
@@ -1083,22 +1090,6 @@ PUBLICATIONS = [
         },
         "tag": ["Python", "AI", "SSMs"],
         "in_evidenza": False,
-    },
-    {
-        "id": "sub-quadratic2",
-        "titolo": "Multi-Phase Training Dynamics of the Linear Selective State Space Model (LS-SSM)",
-        "anno": "2026",
-        "tipo": {"it": "Articolo", "en": "Article", "es": "Artículo", "de": "Artikel", "fr": "Article"},
-        "autori": "Lorenzo Fusari",
-        "sede": "Zenodo",
-        "doi": "10.5281/zenodo.24957639",
-        "link": "https://zenodo.org/records/24957639",
-        "pdf": "sub-quadratic2.pdf",
-        "descrizione": {
-            "en": "An Exhaustive Empirical Monograph: Longitudinal Analysis of Pre-Training, Checkpoint Resumption, Fine-Tuning, Convergence, and Hardware Invariance"
-        },
-        "tag": ["Python", "AI", "LS-SSM", "SSMs"],
-        "in_evidenza": True,
     },
 ]
 
