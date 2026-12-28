@@ -10,8 +10,9 @@
 import base64
 import re
 import unicodedata
+from datetime import date
 
-from flask import Flask, render_template, abort, redirect, url_for, request
+from flask import Flask, render_template, abort, redirect, url_for, request, Response
 
 app = Flask(__name__)
 
@@ -1348,6 +1349,35 @@ def page_not_found(e):
     parts = request.path.strip('/').split('/')
     lang = parts[0] if parts and parts[0] in LANGS else DEFAULT_LANG
     return render_template('404.html', labels=get_labels("404", lang), current_lang=lang), 404
+
+
+@app.route('/sitemap.xml')
+def sitemap():
+    base_url = SITE_URL
+    oggi = date.today().isoformat()
+    urls = []
+
+    for lang in LANGS:
+        # Pagine principali per lingua
+        for endpoint in ("home", "achievements", "publications"):
+            path = url_for(endpoint, lang=lang)
+            urls.append(f"{base_url}{path}")
+
+        # Pagine dinamiche dei progetti per lingua
+        for id_progetto in PROJECTS.keys():
+            path = url_for("dettaglio_progetto", lang=lang, id_progetto=id_progetto)
+            urls.append(f"{base_url}{path}")
+
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>']
+    xml.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+    for loc in sorted(set(urls)):
+        xml.append("  <url>")
+        xml.append(f"    <loc>{loc}</loc>")
+        xml.append(f"    <lastmod>{oggi}</lastmod>")
+        xml.append("  </url>")
+    xml.append("</urlset>")
+
+    return Response("\n".join(xml), mimetype="application/xml")
 
 
 if __name__ == '__main__':

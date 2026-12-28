@@ -3,26 +3,104 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4e8c1">
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110d">
 	<title>Sito Web su Commissione - Scheda Dettaglio</title>
+
+	
+	
+	<meta name="description" content="Realizzazione di un sito web strutturato su commissione per cliente privato.">
+	
+	
+	<link rel="canonical" href="https://fusarilorenzo.github.io/it/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="it" href="https://fusarilorenzo.github.io/it/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="en" href="https://fusarilorenzo.github.io/en/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="es" href="https://fusarilorenzo.github.io/es/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="de" href="https://fusarilorenzo.github.io/de/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="fr" href="https://fusarilorenzo.github.io/fr/progetto/sito-commissione/">
+	
+	<link rel="alternate" hreflang="x-default" href="https://fusarilorenzo.github.io/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Lorenzo Fusari">
+	<meta property="og:title" content="Sito Web su Commissione - Scheda Dettaglio">
+	<meta property="og:description" content="Realizzazione di un sito web strutturato su commissione per cliente privato.">
+	<meta property="og:url" content="https://fusarilorenzo.github.io/it/progetto/sito-commissione/">
+	<meta property="og:locale" content="it_IT">
+	<meta property="og:image" content="https://fusarilorenzo.github.io/static/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Lorenzo Fusari - Portfolio">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Sito Web su Commissione - Scheda Dettaglio">
+	<meta name="twitter:description" content="Realizzazione di un sito web strutturato su commissione per cliente privato.">
+	<meta name="twitter:image" content="https://fusarilorenzo.github.io/static/og-image.png">
+	
+
+	
+	<link rel="icon" href="../../../static/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="../../../static/favicon.ico" sizes="32x32">
+	<link rel="apple-touch-icon" href="../../../static/apple-touch-icon.png">
+
+	<script>
+		/* Tema e lingua: eseguito subito, prima del disegno della pagina (niente "flash") */
+		(function () {
+			try {
+				var root = document.documentElement;
+				var theme = localStorage.getItem('theme');
+				if (theme !== 'light' && theme !== 'dark') {
+					theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				root.setAttribute('data-theme', theme);
+
+				/* Solo sulla pagina radice "/": vai alla lingua scelta l'ultima volta (o a quella del browser) */
+				if (root.hasAttribute('data-root')) {
+					var urls = { "it": "../../index.html", "en": "../../../en/index.html", "es": "../../../es/index.html", "de": "../../../de/index.html", "fr": "../../../fr/index.html" };
+					var l = localStorage.getItem('lang');
+					if (!urls[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); }
+					if (urls[l] && l !== 'en') { location.replace(urls[l]); }
+				}
+			} catch (e) {}
+		})();
+	</script>
 	<link rel="stylesheet" href="../../../static/style.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
+<body class="">
+
+	<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambia tema chiaro/scuro" title="Cambia tema chiaro/scuro">
+		<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+	</button>
+
+	
 	<div class="main-layout">
-		
+
 		<aside class="sidebar liquid-glass">
 			<div class="lang-switcher">
-				<a href="index.html" class="active">IT</a>
-				<a href="../../../en/progetto/sito-commissione/index.html" class="">EN</a>
-				<a href="../../../es/progetto/sito-commissione/index.html" class="">ES</a>
-				<a href="../../../de/progetto/sito-commissione/index.html" class="">DE</a>
-				<a href="../../../fr/progetto/sito-commissione/index.html" class="">FR</a>
+				
+				<a href="index.html" data-lang="it" class="active">IT</a>
+				
+				<a href="../../../en/progetto/sito-commissione/index.html" data-lang="en" class="">EN</a>
+				
+				<a href="../../../es/progetto/sito-commissione/index.html" data-lang="es" class="">ES</a>
+				
+				<a href="../../../de/progetto/sito-commissione/index.html" data-lang="de" class="">DE</a>
+				
+				<a href="../../../fr/progetto/sito-commissione/index.html" data-lang="fr" class="">FR</a>
+				
 			</div>
 
 			<a href="../../index.html" class="btn-back">&larr; Torna al CV</a>
-			
+
 			<h1 class="typewriter" style="margin-top: 15px;">Sito Web su Commissione</h1>
 			<p class="subtitle typewriter">Sviluppo Web Full-Stack</p>
 
@@ -38,17 +116,17 @@
 					
 					<span class="tag typewriter">JavaScript</span>
 					
-					<span class="tag typewriter">WordPress7</span>
+					<span class="tag typewriter">WordPress</span>
 					
 				</div>
 			</div>
 		</aside>
 
 		<main class="content-area">
-			
+
 			<section class="card liquid-glass">
 				<h2 class="typewriter">Panoramica del Progetto</h2>
-				<p class="typewriter">Realizzazione di una piattaforma web personalizzata su commissione per cliente privato. Il sito include un totale di quattro pagine, due in italiano e due in inglese. Il sito ricopre la classica forma dei siti vetrina. Organizzato con WordPress e la funzione &#39;Codice Personalizzato&#39; è stato usato HTML con CSS per la grafica e JavaScript per accedere alla galleria interna di WordPress. Le immagini sono state divise in due categorie usando i plugin offerti dalla comunity in maniera che ogni paggina avesse le proprie immagini senza creare conflitti.</p>
+				<p class="typewriter">Realizzazione di una piattaforma web personalizzata su commissione per cliente privato. Il sito include un totale di quattro pagine, due in italiano e due in inglese. Il sito ricopre la classica forma dei siti vetrina. Organizzato con WordPress e la funzione &#39;Codice Personalizzato&#39; è stato usato HTML con CSS per la grafica e JavaScript per accedere alla galleria interna di WordPress. Le immagini sono state divise in due categorie usando i plugin offerti dalla comunity in maniera che ogni pagina avesse le proprie immagini senza creare conflitti.</p>
 			</section>
 
 			<section class="card liquid-glass">
@@ -64,6 +142,41 @@
 		</main>
 	</div>
 
+
+	<script>
+		(function () {
+			document.getElementById('theme-toggle').addEventListener('click', function () {
+				var root = document.documentElement;
+				var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+				root.setAttribute('data-theme', next);
+				try { localStorage.setItem('theme', next); } catch (e) {}
+			});
+
+			document.addEventListener('click', function (e) {
+				if (!e.target.closest) { return; }
+
+				/* Ricorda l'ultima lingua scelta con i pulsanti IT/EN/ES/DE/FR */
+				var a = e.target.closest('[data-lang]');
+				if (a) { try { localStorage.setItem('lang', a.getAttribute('data-lang')); } catch (err) {} }
+
+				/* Contatti: email e telefono (base64 nell'HTML) compaiono solo dopo il click */
+				var b = e.target.closest('.contact-reveal');
+				if (b) {
+					e.preventDefault();
+					try {
+						var link = document.createElement('a');
+						link.className = 'contact-link';
+						link.href = atob(b.getAttribute('data-h'));
+						var icon = b.querySelector('i');
+						if (icon) { link.appendChild(icon.cloneNode(true)); }
+						link.appendChild(document.createTextNode(' ' + atob(b.getAttribute('data-v'))));
+						b.replaceWith(link);
+					} catch (err) {}
+				}
+			});
+		})();
+	</script>
+	
 	<script>
 		document.addEventListener("DOMContentLoaded", function() {
 			const sections = document.querySelectorAll('.content-area section, .sidebar');
@@ -84,10 +197,10 @@
 
 					const el = elements[elementIndex];
 					const fullHTML = el.dataset.originalHtml;
-					
+
 					const cursor = document.createElement('span');
 					cursor.className = 'typewriter-cursor';
-					
+
 					el.innerHTML = '';
 					el.style.visibility = 'visible';
 					el.appendChild(cursor);
@@ -106,7 +219,7 @@
 
 							el.innerHTML = currentHTML;
 							el.appendChild(cursor);
-							
+
 							charIndex++;
 
 							if (isTag) {
@@ -128,5 +241,6 @@
 			});
 		});
 	</script>
+
 </body>
 </html>

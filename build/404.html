@@ -1,18 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4e8c1">
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110d">
 	<title>404 - Page Not Found</title>
+
+	
+	
+	
+	<meta name="robots" content="noindex">
+	
+
+	
+	<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+	<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+	<script>
+		/* Tema e lingua: eseguito subito, prima del disegno della pagina (niente "flash") */
+		(function () {
+			try {
+				var root = document.documentElement;
+				var theme = localStorage.getItem('theme');
+				if (theme !== 'light' && theme !== 'dark') {
+					theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				root.setAttribute('data-theme', theme);
+
+				/* Solo sulla pagina radice "/": vai alla lingua scelta l'ultima volta (o a quella del browser) */
+				if (root.hasAttribute('data-root')) {
+					var urls = { "it": "/it/", "en": "/en/", "es": "/es/", "de": "/de/", "fr": "/fr/" };
+					var l = localStorage.getItem('lang');
+					if (!urls[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); }
+					if (urls[l] && l !== 'en') { location.replace(urls[l]); }
+				}
+			} catch (e) {}
+		})();
+	</script>
 	<link rel="stylesheet" href="/static/style.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body class="body-404">
 
+	<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+		<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+	</button>
+
+	
 	<div class="error-container liquid-glass">
 		<div class="pyramid-icon">
 			𓋹 𓀀 𓁀
@@ -34,6 +74,41 @@
 		</a>
 	</div>
 
+
+	<script>
+		(function () {
+			document.getElementById('theme-toggle').addEventListener('click', function () {
+				var root = document.documentElement;
+				var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+				root.setAttribute('data-theme', next);
+				try { localStorage.setItem('theme', next); } catch (e) {}
+			});
+
+			document.addEventListener('click', function (e) {
+				if (!e.target.closest) { return; }
+
+				/* Ricorda l'ultima lingua scelta con i pulsanti IT/EN/ES/DE/FR */
+				var a = e.target.closest('[data-lang]');
+				if (a) { try { localStorage.setItem('lang', a.getAttribute('data-lang')); } catch (err) {} }
+
+				/* Contatti: email e telefono (base64 nell'HTML) compaiono solo dopo il click */
+				var b = e.target.closest('.contact-reveal');
+				if (b) {
+					e.preventDefault();
+					try {
+						var link = document.createElement('a');
+						link.className = 'contact-link';
+						link.href = atob(b.getAttribute('data-h'));
+						var icon = b.querySelector('i');
+						if (icon) { link.appendChild(icon.cloneNode(true)); }
+						link.appendChild(document.createTextNode(' ' + atob(b.getAttribute('data-v'))));
+						b.replaceWith(link);
+					} catch (err) {}
+				}
+			});
+		})();
+	</script>
+	
 	<script>
 		document.addEventListener("DOMContentLoaded", function() {
 			const speed = 20;
@@ -53,10 +128,10 @@
 
 				const el = elements[elementIndex];
 				const fullHTML = el.dataset.originalHtml;
-				
+
 				const cursor = document.createElement('span');
 				cursor.className = 'typewriter-cursor';
-				
+
 				el.innerHTML = '';
 				el.style.visibility = 'visible';
 				el.appendChild(cursor);
@@ -95,5 +170,6 @@
 			setTimeout(typeNextElement, 600);
 		});
 	</script>
+
 </body>
 </html>
