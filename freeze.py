@@ -45,4 +45,5 @@ def genera_404_statica():
 if __name__ == '__main__':
     freezer.freeze()
     genera_404_statica()
+    shutil.copy('googlea36c61ade8a495da.html', os.path.join('build', 'googlea36c61ade8a495da.html'))
     print("Build completata con successo nella cartella 'build/'!")
