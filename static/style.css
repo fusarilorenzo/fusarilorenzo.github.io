@@ -1308,3 +1308,86 @@ h2 + .skill-group-title {
 		justify-content: flex-start;
 	}
 }
+
+/* --------- Pagina GitHub & zona sidebar --------- */
+.sidebar-page-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--surface-strong);
+	border: 1px solid var(--surface-strong-border);
+	color: var(--heading-color) !important;
+	font-weight: 600;
+	transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-page-link:hover {
+	background: var(--accent-soft-hover);
+	transform: translateX(2px);
+}
+
+.sidebar-link-arrow {
+	margin-left: auto;
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.gh-status {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+
+.gh-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	margin-top: 8px;
+}
+
+.gh-stat-box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.gh-stat-value {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--primary-accent);
+	line-height: 1.2;
+}
+
+.gh-stat-label {
+	font-size: 0.85rem;
+	color: var(--text-muted);
+}
+
+.gh-repo-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.gh-repo-desc {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+
+.gh-repo-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.gh-note {
+	margin-top: 16px;
+	font-size: 0.82rem;
+	color: var(--text-muted);
+}

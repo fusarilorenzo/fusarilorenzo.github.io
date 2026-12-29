@@ -36,6 +36,14 @@
 				</p>
 				{% endfor %}
 			</div>
+
+			<div class="contatti-box sidebar-nav-box" style="margin-top: 15px;">
+				<a href="{{ url_for('github_page', lang=current_lang) }}" class="sidebar-page-link">
+					<i class="fa-solid fa-code-branch"></i>
+					<span>{{ labels_github.link_sidebar }}</span>
+					<i class="fa-solid fa-arrow-right sidebar-link-arrow"></i>
+				</a>
+			</div>
 		</aside>
 
 		<main class="content-area">

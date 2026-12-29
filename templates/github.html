@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% set page_desc = labels.sottotitolo %}
+{% block title %}{{ cv.nome }} · {{ labels.titolo_pagina }}{% endblock %}
+
+{% block content %}
+	<div class="main-layout">
+		<aside class="sidebar liquid-glass">
+			<div class="lang-switcher">
+				{% for l in langs %}
+				<a href="{{ url_for('github_page', lang=l) }}" data-lang="{{ l }}" class="{% if current_lang == l %}active{% endif %}">{{ l|upper }}</a>
+				{% endfor %}
+			</div>
+
+			<div class="profile-frame">
+				<div class="avatar-placeholder">
+					<span>LF</span>
+				</div>
+			</div>
+
+			<h1 class="typewriter">{{ cv.nome }}</h1>
+			<p class="subtitle typewriter">{{ cv.citta }}</p>
+
+			<div class="contatti-box">
+				<p><button type="button" class="contact-reveal" data-v="{{ cv.telefono|b64 }}" data-h="{{ ('tel:' ~ (cv.telefono|tel))|b64 }}"><i class="fa-solid fa-phone"></i> <span>{{ cv.telefono }}</span></button></p>
+				<p><button type="button" class="contact-reveal" data-v="{{ cv.email|b64 }}" data-h="{{ ('mailto:' ~ cv.email)|b64 }}"><i class="fa-solid fa-envelope"></i> <span>{{ cv.email }}</span></button></p>
+			</div>
+
+			<div class="contatti-box" style="margin-top: 15px;">
+				{% for s in cv.social %}
+				<p class="typewriter">
+					<i class="{{ s.icona_class }}"></i>
+					<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.nome }}</a>
+				</p>
+				{% endfor %}
+			</div>
+
+			<div class="contatti-box sidebar-nav-box" style="margin-top: 15px;">
+				<a href="{{ url_for('home', lang=current_lang) }}" class="sidebar-page-link">
+					<i class="fa-solid fa-arrow-left"></i>
+					<span>{{ labels_progetti.torna_home }}</span>
+				</a>
+			</div>
+		</aside>
+
+		<main class="content-area">
+			<section class="card liquid-glass">
+				<div class="section-head">
+					<div>
+						<h2 class="typewriter"><i class="fa-brands fa-github"></i> {{ labels.titolo_pagina }}</h2>
+						<p class="section-sub typewriter">{{ labels.sottotitolo }}</p>
+					</div>
+					<a href="https://github.com/{{ github_username }}" target="_blank" rel="noopener noreferrer" class="btn-see-all">
+						{{ labels.apri_profilo }} <i class="fa-solid fa-arrow-up-right-from-square"></i>
+					</a>
+				</div>
+
+				<div id="gh-status" class="gh-status">{{ labels.caricamento }}</div>
+
+				<div id="gh-stats" class="gh-stats-grid" hidden>
+					<div class="progetto-item gh-stat-box">
+						<span class="gh-stat-value" id="gh-public-repos">0</span>
+						<span class="gh-stat-label">{{ labels.repo_pubblici }}</span>
+					</div>
+					<div class="progetto-item gh-stat-box">
+						<span class="gh-stat-value" id="gh-followers">0</span>
+						<span class="gh-stat-label">{{ labels.follower }}</span>
+					</div>
+					<div class="progetto-item gh-stat-box">
+						<span class="gh-stat-value" id="gh-following">0</span>
+						<span class="gh-stat-label">{{ labels.following }}</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="card liquid-glass">
+				<h2 class="typewriter">{{ labels.repository_recenti }}</h2>
+				<div id="gh-repos" class="progetti-grid"></div>
+				<p class="gh-note">{{ labels.nota_badge }}</p>
+			</section>
+		</main>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+	<script>
+		(function () {
+			const username = {{ github_username|tojson }};
+			const statusEl = document.getElementById("gh-status");
+			const statsEl = document.getElementById("gh-stats");
+			const reposEl = document.getElementById("gh-repos");
+			const noDescText = {{ labels.nessuna_desc|tojson }};
+			const updatedText = {{ labels.aggiornato|tojson }};
+			const errorText = {{ labels.errore_api|tojson }};
+
+			function makeEl(tag, className, text) {
+				const node = document.createElement(tag);
+				if (className) node.className = className;
+				if (text !== undefined) node.textContent = text;
+				return node;
+			}
+
+			Promise.all([
+				fetch("https://api.github.com/users/" + encodeURIComponent(username)),
+				fetch("https://api.github.com/users/" + encodeURIComponent(username) + "/repos?sort=updated&per_page=12")
+			])
+				.then(async ([userRes, reposRes]) => {
+					if (!userRes.ok || !reposRes.ok) throw new Error("API error");
+					return [await userRes.json(), await reposRes.json()];
+				})
+				.then(([user, repos]) => {
+					statusEl.hidden = true;
+					document.getElementById("gh-public-repos").textContent = user.public_repos ?? 0;
+					document.getElementById("gh-followers").textContent = user.followers ?? 0;
+					document.getElementById("gh-following").textContent = user.following ?? 0;
+					statsEl.hidden = false;
+
+					const list = Array.isArray(repos) ? repos.filter(r => !r.fork) : [];
+					list.forEach((repo) => {
+						const card = makeEl("article", "progetto-item gh-repo-card");
+						const title = makeEl("h3", "gh-repo-title");
+						const link = makeEl("a", null, repo.name);
+						link.href = repo.html_url;
+						link.target = "_blank";
+						link.rel = "noopener noreferrer";
+						title.appendChild(link);
+
+						const desc = makeEl("p", "gh-repo-desc", repo.description || noDescText);
+						const meta = makeEl("div", "gh-repo-meta");
+
+						if (repo.language) {
+							meta.appendChild(makeEl("span", "tag", repo.language));
+						}
+						meta.appendChild(makeEl("span", "gh-meta-item", "★ " + (repo.stargazers_count ?? 0)));
+						if (repo.updated_at) {
+							const d = new Date(repo.updated_at).toISOString().slice(0, 10);
+							meta.appendChild(makeEl("span", "gh-meta-item", updatedText + ": " + d));
+						}
+
+						card.appendChild(title);
+						card.appendChild(desc);
+						card.appendChild(meta);
+						reposEl.appendChild(card);
+					});
+				})
+				.catch(() => {
+					statusEl.textContent = errorText;
+				});
+		})();
+	</script>
+{% endblock %}

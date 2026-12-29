@@ -34,6 +34,11 @@ def publications():
     for lang in LANGS:
         yield 'publications', {'lang': lang}
 
+@freezer.register_generator
+def github_page():
+    for lang in LANGS:
+        yield 'github_page', {'lang': lang}
+
 def genera_404_statica():
     with app.test_client() as client:
         response = client.get('/en/non-esiste')

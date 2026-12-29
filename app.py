@@ -386,7 +386,100 @@ LABELS = {
             "de": "Zurück zur Zivilisation (Startseite)",
             "fr": "Retour à la Civilisation (Accueil)"
         }
-    }
+    },
+    "github": {
+        "link_sidebar": {
+            "it": "Hub GitHub",
+            "en": "GitHub Hub",
+            "es": "Hub GitHub",
+            "de": "GitHub-Hub",
+            "fr": "Hub GitHub"
+        },
+        "titolo_pagina": {
+            "it": "GitHub",
+            "en": "GitHub",
+            "es": "GitHub",
+            "de": "GitHub",
+            "fr": "GitHub"
+        },
+        "sottotitolo": {
+            "it": "Profilo pubblico e repository caricati in tempo reale tramite GitHub REST API.",
+            "en": "Public profile and repositories loaded in real time via the GitHub REST API.",
+            "es": "Perfil público y repositorios cargados en tiempo real mediante la GitHub REST API.",
+            "de": "Öffentliches Profil und Repositories in Echtzeit über die GitHub REST API.",
+            "fr": "Profil public et dépôts chargés en temps réel via l'API REST GitHub."
+        },
+        "panoramica": {
+            "it": "Panoramica Account",
+            "en": "Account Overview",
+            "es": "Resumen de Cuenta",
+            "de": "Kontoübersicht",
+            "fr": "Aperçu du Compte"
+        },
+        "repo_pubblici": {
+            "it": "Repository pubblici",
+            "en": "Public repositories",
+            "es": "Repositorios públicos",
+            "de": "Öffentliche Repositories",
+            "fr": "Dépôts publics"
+        },
+        "follower": {
+            "it": "Follower",
+            "en": "Followers",
+            "es": "Seguidores",
+            "de": "Follower",
+            "fr": "Abonnés"
+        },
+        "following": {
+            "it": "Seguiti",
+            "en": "Following",
+            "es": "Siguiendo",
+            "de": "Folgt",
+            "fr": "Abonnements"
+        },
+        "apri_profilo": {
+            "it": "Apri profilo su GitHub",
+            "en": "Open GitHub profile",
+            "es": "Abrir perfil en GitHub",
+            "de": "GitHub-Profil öffnen",
+            "fr": "Ouvrir le profil GitHub"
+        },
+        "repository_recenti": {
+            "it": "Repository recenti (API)",
+            "en": "Recent Repositories (API)",
+            "es": "Repositorios recientes (API)",
+            "de": "Aktuelle Repositories (API)",
+            "fr": "Dépôts récents (API)"
+        },
+        "caricamento": {
+            "it": "Caricamento dati dalle API di GitHub...",
+            "en": "Loading data from GitHub API...",
+            "es": "Cargando datos desde la API de GitHub...",
+            "de": "Daten werden von der GitHub API geladen...",
+            "fr": "Chargement des données depuis l'API GitHub..."
+        },
+        "errore_api": {
+            "it": "Impossibile caricare i dati API al momento (possibile limite richieste temporaneo). Puoi visitare direttamente il profilo GitHub.",
+            "en": "Unable to load API data right now (possible temporary rate limit). You can visit the GitHub profile directly.",
+            "es": "No se pueden cargar los datos de la API en este momento (posible límite temporal). Puedes visitar el perfil directamente.",
+            "de": "API-Daten können derzeit nicht geladen werden (mögliches Rate-Limit). Das GitHub-Profil kann direkt aufgerufen werden.",
+            "fr": "Impossible de charger les données de l'API pour le moment (limite temporaire possible). Vous pouvez ouvrir le profil directement."
+        },
+        "nessuna_desc": {
+            "it": "Nessuna descrizione disponibile.",
+            "en": "No description available.",
+            "es": "Sin descripción disponible.",
+            "de": "Keine Beschreibung verfügbar.",
+            "fr": "Aucune description disponible."
+        },
+        "aggiornato": {
+            "it": "Aggiornato",
+            "en": "Updated",
+            "es": "Actualizado",
+            "de": "Aktualisiert",
+            "fr": "Mis à jour"
+        },
+    },
 }
 
 CV = {
@@ -1276,6 +1369,7 @@ def render_home(lang, is_root=False):
         'index.html',
         cv=get_cv(lang),
         labels=get_labels("home", lang),
+        labels_github=get_labels("github", lang),
         current_lang=lang,
         is_root=is_root,
         achievements=[a for a in get_achievements() if not a["in_corso"]][:3],
@@ -1297,7 +1391,7 @@ def inject_common():
         "canonical": None,
         "alternates": [],
     }
-    if request.endpoint in ("home_default", "home", "dettaglio_progetto", "achievements", "publications"):
+    if request.endpoint in ("home_default", "home", "dettaglio_progetto", "achievements", "publications", "github_page"):
         if request.endpoint == "home_default":
             seo["canonical"] = SITE_URL + "/en/"
         else:
@@ -1359,7 +1453,7 @@ def sitemap():
 
     for lang in LANGS:
         # Pagine principali per lingua
-        for endpoint in ("home", "achievements", "publications"):
+        for endpoint in ("home", "achievements", "publications", "github_page"):
             path = url_for(endpoint, lang=lang)
             urls.append(f"{base_url}{path}")
 
@@ -1378,6 +1472,20 @@ def sitemap():
     xml.append("</urlset>")
 
     return Response("\n".join(xml), mimetype="application/xml")
+
+
+@app.route('/<lang>/github/')
+def github_page(lang):
+    if lang not in LANGS:
+        return redirect(url_for('github_page', lang=DEFAULT_LANG))
+    return render_template(
+        'github.html',
+        cv=get_cv(lang),
+        labels=get_labels("github", lang),
+        labels_progetti=get_labels("progetti", lang),
+        current_lang=lang,
+        github_username="fusarilorenzo",
+    )
 
 
 if __name__ == '__main__':
