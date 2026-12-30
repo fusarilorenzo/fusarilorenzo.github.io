@@ -625,6 +625,13 @@ CV = {
     ],
     "competizioni": [
         {
+            "it": "Partecipante Giochi di Archimede ex Olimpiadi di Matematica (Selezione scolastica) 2027 con punteggio 36",
+            "en": "Archimedes Contest / Math Olympiad (School Selection) 2027 - Score: 36",
+            "es": "Juegos de Arquímedes / Olimpiadas de Matemáticas (Selección Escolar) 2027 - Puntuación: 36",
+            "de": "Archimedes-Mathematik-Wettbewerb (Schulauswahl) 2027 - Punktzahl: 36",
+            "fr": "Cpncours d'Archimède / Olympiades de Mathématiques (Sélection Scolarie) 2027 - Score: 36"
+        },
+        {
             "it": "Partecipante Olimpiadi di Informatica (Selezione scolastica) 2026/2027 con punteggio 95",
             "en": "Olympiad in Informatics (School Selection) 2027 - Score: 95",
             "es": "Olimpiadas de Informática (Selección Escolar) 2027 - Puntuación: 95",
